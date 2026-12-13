@@ -485,7 +485,6 @@ class ZipInstall
              curl_exec($ch);
              $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
              $error = curl_error($ch);
-             curl_close($ch);
 
              return empty($error) && ($httpCode === 200 || $httpCode === 302);
         } catch (Exception $e) {
@@ -542,7 +541,6 @@ class ZipInstall
             $content = curl_exec($ch);
             $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
             $error = curl_error($ch);
-            curl_close($ch);
 
             if (!is_string($content) || $httpCode !== 200 || '' !== $error) {
                 if (!empty($error)) {
